@@ -22,6 +22,10 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       hilog.info(DOMAIN, 'testTag', 'Succeeded in loading the content.');
+      // 封面展示结束后，将底部导航栏恢复为页面背景色。
+      setTimeout((): void => {
+        this.applySystemBar(windowStage, false);
+      }, 2100);
     });
 
     // 页面采用固定的浅色设计，避免系统深色模式影响配色。
@@ -31,13 +35,17 @@ export default class EntryAbility extends UIAbility {
       hilog.error(DOMAIN, 'testTag', 'Failed to set colorMode. Cause: %{public}s', JSON.stringify(err));
     }
 
-    // 状态栏使用与顶部渐变一致的靛蓝色，导航栏使用页面背景色。
+    // 启动阶段：状态栏与导航栏都使用封面渐变的靛蓝色系。
+    this.applySystemBar(windowStage, true);
+  }
+
+  private applySystemBar(windowStage: window.WindowStage, isCover: boolean): void {
     try {
       windowStage.getMainWindowSync().setWindowSystemBarProperties({
         statusBarColor: '#4B45D6',
         statusBarContentColor: '#FFFFFF',
-        navigationBarColor: '#F4F5FB',
-        navigationBarContentColor: '#2A2E45'
+        navigationBarColor: isCover ? '#8B6CF7' : '#F4F5FB',
+        navigationBarContentColor: isCover ? '#FFFFFF' : '#2A2E45'
       }).catch(() => {
         hilog.warn(DOMAIN, 'testTag', 'Failed to set system bar properties.');
       });
