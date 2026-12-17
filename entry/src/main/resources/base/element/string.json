@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "AI 学习规划师：根据学生档案与固定课程安排，由大模型生成个性化学习计划"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "AI 学习规划师"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "AI 学习规划师"
+    }
+  ]
+}
